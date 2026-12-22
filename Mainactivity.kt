@@ -16,6 +16,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -47,7 +49,7 @@ class MainActivity : ComponentActivity() {
 fun MainScreen() {
 
     val tabs = listOf("Home", "Profile", "Setting")
-    var selectedTab by remember { mutableIntStateOf(0) }
+    val coroutineScope = rememberCoroutineScope()
 
     val imageList = listOf(
         R.drawable.image1,
@@ -94,11 +96,11 @@ fun MainScreen() {
             tabs.forEachIndexed { index, title ->
 
                 TextButton(
-                    onClick = { selectedTab = index }
+                    onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }
                 ) {
                     Text(
                         text = title,
-                        color = if (selectedTab == index)
+                        color = if (pagerState.currentPage == index)
                             Color(0xFF1976D2)
                         else
                             Color.Gray,
